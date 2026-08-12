@@ -1,11 +1,9 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Trash2, ChevronRight, ShoppingBag, Ticket, X, CheckCircle2 } from 'lucide-react';
-import Navbar from '../../components/Navbar/Navbar';
 import CartItem from '../../components/CartItem/CartItem';
 import Button from '../../components/Button/Button';
 import { useCart } from '../../context/CartContext';
-
 
 const VALID_COUPONS = {
   'BREW10': { type: 'percentage', value: 10, label: '10% OFF' },
@@ -23,7 +21,6 @@ const Cart = () => {
   const deliveryCharges = cart.length > 0 ? 40 : 0; 
   const serviceFee = cart.length > 0 ? 15 : 0;   
 
-  
   let discount = 0;
   if (appliedCoupon) {
     if (appliedCoupon.type === 'percentage') {
@@ -57,7 +54,7 @@ const Cart = () => {
       animate={{ opacity: 1, scale: 1 }}
       className="pb-4"
     >
-      <Navbar title="Your Cart" rightIcon={Trash2} />
+     
 
       {cart.length === 0 ? (
         <div className="flex flex-col items-center justify-center mt-32 opacity-20">
@@ -77,7 +74,6 @@ const Cart = () => {
             ))}
           </div>
 
-        
           <div className="mt-8 space-y-3">
             <div className="flex gap-2">
               <div className="relative flex-1">
@@ -123,7 +119,6 @@ const Cart = () => {
             </AnimatePresence>
           </div>
 
-      
           <div className="mt-6 bg-[#2a241e] p-6 rounded-[32px] border border-white/5 space-y-4 shadow-xl">
             <div className="flex justify-between text-sm">
               <span className="text-gray-400">Subtotal</span>

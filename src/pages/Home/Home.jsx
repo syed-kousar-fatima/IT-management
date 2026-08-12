@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, SlidersHorizontal, Star, Plus, Coffee } from 'lucide-react';
-import Navbar from '../../components/Navbar/Navbar';
 import { products } from '../../data/products';
 
 const CATEGORIES = ['All', 'Coffee', 'Tea', 'Cold Drinks', 'Desserts'];
@@ -16,24 +15,16 @@ const Home = ({ onProductSelect }) => {
     return () => clearTimeout(timer);
   }, []);
 
-
   const filteredProducts = useMemo(() => {
     return products.filter((product) => {
-     
       const matchesSearch = product.name.toLowerCase().includes(searchQuery.toLowerCase());
-      
-      
       const matchesCategory = activeCategory === 'All' || product.category === activeCategory;
-
       return matchesSearch && matchesCategory;
     });
   }, [activeCategory, searchQuery]);
 
   return (
     <div className="pb-10">
-      <Navbar />
-
-    
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -53,7 +44,7 @@ const Home = ({ onProductSelect }) => {
         </div>
       </motion.div>
 
-  
+     
       <div className="relative mb-8">
         <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-500" size={20} />
         <input 
@@ -68,7 +59,7 @@ const Home = ({ onProductSelect }) => {
         </button>
       </div>
 
-     
+  
       <div className="mb-8">
         <div className="flex justify-between items-center mb-5">
           <h2 className="text-white font-bold text-lg">Categories</h2>
@@ -93,7 +84,7 @@ const Home = ({ onProductSelect }) => {
         </div>
       </div>
 
-    
+     
       <div className="mb-4 flex justify-between items-end">
         <div>
           <h2 className="text-white font-bold text-lg">{activeCategory}</h2>
@@ -103,6 +94,7 @@ const Home = ({ onProductSelect }) => {
         </div>
       </div>
 
+    
       <div className="grid grid-cols-2 gap-5">
         <AnimatePresence mode="popLayout">
           {loading ? (

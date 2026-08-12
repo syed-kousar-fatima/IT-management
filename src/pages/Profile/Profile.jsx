@@ -8,7 +8,6 @@ import {
   Coffee, Banknote, Globe, CreditCard as CardIcon,
   ToggleRight, Lock, Eye, Trash2
 } from 'lucide-react';
-import Navbar from '../../components/Navbar/Navbar';
 
 const FAQS = [
   { q: "What are the delivery timings?", a: "We deliver from 7:00 AM to 11:00 PM every day." },
@@ -163,7 +162,6 @@ const Profile = () => {
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="pb-4 relative min-h-full">
-      <Navbar title="Profile" rightIcon={Bell} />
 
       <div className="mt-6 glass-card p-6 rounded-[40px] border border-white/10 flex items-center gap-5 relative overflow-hidden">
         <div className="relative">
@@ -176,8 +174,8 @@ const Profile = () => {
             <ShieldCheck size={12} className="text-white" />
           </div>
         </div>
-        <div>
-          <h2 className="text-xl font-bold text-white">Syed Kousar Fatima</h2>
+        <div className="flex-1">
+          <h2 className="text-xl font-bold text-white tracking-tight">Syed Kousar Fatima</h2>
           <p className="text-[#c67c4e] text-xs font-bold uppercase tracking-wider">Premium Member</p>
         </div>
       </div>

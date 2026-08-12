@@ -1,10 +1,9 @@
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import Navbar from '../../components/Navbar/Navbar';
 import SearchBar from '../../components/SearchBar/SearchBar';
 import ProductCard from '../../components/ProductCard/ProductCard';
 import { products } from '../../data/products';
-import { SlidersHorizontal, SearchX } from 'lucide-react';
+import { SearchX } from 'lucide-react';
 
 const MENU_TABS = ['Coffee', 'Tea', 'Cold Drinks', 'Desserts'];
 
@@ -26,7 +25,7 @@ const Menu = ({ onProductSelect }) => {
       animate={{ opacity: 1, y: 0 }}
       className="pb-4"
     >
-      <Navbar title="Menu" rightIcon={SlidersHorizontal} />
+     
       
       <div className="mt-4">
         <SearchBar 
