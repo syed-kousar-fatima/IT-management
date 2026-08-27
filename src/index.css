@@ -1,56 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --coffee-gold: #c67c4e;
-  --bg-dark: #0c0a09;
-}
-
 @layer base {
   body {
-    @apply bg-[#0c0a09] text-white antialiased overflow-x-hidden;
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    @apply antialiased text-gray-900 bg-background overflow-x-hidden;
+    -webkit-tap-highlight-color: transparent;
   }
-}
-
-
-.glass-card {
-  @apply bg-white/[0.03] backdrop-blur-xl border border-white/10 shadow-2xl;
-}
-
-@keyframes steam {
-  0% { transform: translateY(0) scaleX(1); opacity: 0; }
-  15% { opacity: 0.6; }
-  50% { transform: translateY(-20px) scaleX(1.5); opacity: 0.3; }
-  100% { transform: translateY(-40px) scaleX(2); opacity: 0; }
-}
-
-.steam-line {
-  animation: steam 3s infinite ease-out;
-}
-
-.scrollbar-hide::-webkit-scrollbar { display: none; }
-.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
-.mask-fade-right {
-  mask-image: linear-gradient(to right, black 85%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%);
 }
 
 @layer utilities {
- 
-  .mobile-frame {
-    touch-action: none;
-  }
-
-  
-  .scrollbar-hide::-webkit-scrollbar {
+  .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
-  
-  .scrollbar-hide {
+  .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
-    scroll-behavior: smooth;
   }
 }
